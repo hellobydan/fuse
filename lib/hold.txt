@@ -1,0 +1,233 @@
+TableCalendar(
+            rangeSelectionMode: RangeSelectionMode.enforced,
+            rangeStartDay: firstSelectedDay,
+            rangeEndDay: secondSelectedDay,
+
+            onDaySelected: (selectedDayValueOne, selectedDayValueTwo){
+              setState(() {
+
+                // print('selectedDayValueOne: $selectedDayValueOne');
+                // print('selectedDayValueTwo: $selectedDayValueTwo');
+
+                /// selected date equals selectedDayValueOne..
+                DateTime selectedDay = selectedDayValueOne;
+
+                /// reset selected date tracker..
+                isFirstDaySelected = !isFirstDaySelected;
+                print('isFirstDaySelected: $isFirstDaySelected');
+
+                if (isFirstDaySelected == true){
+
+                  /// if (second) selected day or range End Day Value has been
+                  /// previously set, reset :
+                  /// 1. secondSelectedDay to null &
+                  /// 2. hasSetSecondSelectedDay to 'false'
+                  if (hasSetSecondSelectedDay = true){
+
+                    secondSelectedDay = null;
+
+                    hasSetSecondSelectedDay = false;
+
+                  }
+
+
+                  firstSelectedDay = selectedDay;
+                }
+                else if (isFirstDaySelected == false){
+
+                  if (selectedDay.isBefore(firstSelectedDay!) ||
+                      selectedDay == firstSelectedDay
+                  ){
+
+                    isFirstDaySelected = !isFirstDaySelected;
+
+                    firstSelectedDay = selectedDay;
+
+                    print('isFirstDaySelected: $isFirstDaySelected');
+                  }
+                  else if (selectedDay.isAfter(firstSelectedDay!) &&
+                      !selectedDay.isAfter(focusedDay)
+                  ){
+
+                    print('..');
+                    secondSelectedDay = selectedDay;
+
+                    hasSetSecondSelectedDay = true;
+
+                  }
+                  else{
+
+                    isFirstDaySelected = !isFirstDaySelected;
+
+                    print('isFirstDaySelected: $isFirstDaySelected');
+
+                  }
+                }
+              });
+            },
+            availableGestures: AvailableGestures.all,
+            headerStyle: buildHeaderStyle(),
+            calendarStyle: CalendarStyle(
+              rangeStartDecoration: buildTodayAndRangeStartDateBoxDecoration(),
+              rangeHighlightColor: Color(0xFF7557FF).withOpacity(.4),
+              rangeEndDecoration: buildRangeEndDateBoxDecoration(),
+              todayDecoration: buildTodayAndRangeStartDateBoxDecoration()
+            ),
+            focusedDay: firstSelectedDay != null ? firstSelectedDay! : focusedDay,
+            firstDay: DateTime.utc(2021, 10, 19 ),
+            lastDay: DateTime.utc(3021,10,19)
+
+        )
+
+
+
+RANGE SELECTION
+Table calendar onSelected:
+
+
+/// reset range values if filter option (button) has previously
+
+                      // print('selectedDayValueOne: $selectedDayValueOne');
+                      // print('selectedDayValueTwo: $selectedDayValueTwo');
+
+                      /// selected date equals selectedDayValueOne..
+                      DateTime selectedDay = selectedDayValueOne;
+
+                      /// reset selected date tracker..
+                      /// helps track which selection has been made..
+                      /// whether start or range end date..
+                      ///
+                      ///* Note: the initial value of 'isFirstDaySelected' has
+                      /// been set to false to ensure that when a user selects
+                      /// a date for the first time, the code below will  make
+                      /// certain that the selected date is recognized :
+                      ///
+                      /// a. as a range start value
+                      /// b. as just a selected date when further
+                      /// implementations of the code below within this
+                      /// 'onSelected' function is considered..
+                      /// ..
+                      isFirstDaySelected = !isFirstDaySelected;
+                      print('isFirstDaySelectedCONFIGDEFAULT: $isFirstDaySelected');
+
+                      if (isFirstDaySelected == true){
+
+                        print('in here');
+
+                        /// if the selected day is a stand alone day or the
+                        /// start of a range, this implies that a range
+                        /// selection has not been completed. Hence, unselect
+                        /// any previously selected filter option (button)
+                        filterOptions.keys.map((filterOptionsString) {
+                          filterOptions[filterOptionsString]['isTapped'] = false;
+                        });
+
+                        /// if (second) selected day or range End Day Value has been
+                        /// previously set, reset :
+                        /// 1. secondSelectedDay to null &
+                        /// 2. hasSetSecondSelectedDay to 'false'
+                        if (hasSetSecondSelectedDay = true){
+
+                          secondSelectedDay = null;
+
+                          hasSetSecondSelectedDay = false;
+
+                        }
+
+                        /// update the value of firstSelectedDay to the current
+                        /// selected day's value..
+                        firstSelectedDay = selectedDay;
+
+                      }
+                      else if (isFirstDaySelected == false){
+
+                        if (selectedDay.isBefore(firstSelectedDay!) ||
+                            selectedDay == firstSelectedDay
+                        ){
+
+                          isFirstDaySelected = !isFirstDaySelected;
+
+                          firstSelectedDay = selectedDay;
+
+                          print('isFirstDaySelectedCONFIGBEFORE: $isFirstDaySelected');
+
+                          /// if the selected day is a stand alone day or the
+                          /// start of a range, this implies that a range
+                          /// selection has not been completed. Hence, unselect
+                          /// any previously selected filter option (button)
+                          filterOptions.keys.map((filterOptionsString) {
+                            filterOptions[filterOptionsString]['isTapped'] = false;
+                          });
+                        }
+
+                        else if (selectedDay.isAfter(firstSelectedDay!) &&
+                            !selectedDay.isAfter(focusedDay)
+                        ){
+
+                          print('..');
+                          secondSelectedDay = selectedDay;
+
+                          hasSetSecondSelectedDay = true;
+
+                        }
+                        else{
+
+                          /// to reset the value of isFirstDaySelected to true
+                          /// since a day thats after the current day has been
+                          /// selected.. i.e since an invalid day has been
+                          /// selected, do not recognize that a second day or
+                          /// range end date selection has been made..
+                          /// Recognize that the user has only made a standalone
+                          /// or range start day selection..
+                          isFirstDaySelected = !isFirstDaySelected;
+
+                          print('isFirstDaySelectedCONFIGELSE: $isFirstDaySelected');
+
+
+                          /// since the value of 'isFirstDaySelected' above
+                          /// will always be false i.e a stand alone day or the
+                          /// start of a range only has been selected,
+                          /// unselect any previously selected filter option
+                          /// (button)
+                          filterOptions.keys.map((filterOptionsString) {
+                            filterOptions[filterOptionsString]['isTapped'] = false;
+                          });
+
+
+
+                        }
+                      }
+                      setState(() {});
+
+
+
+
+                      ONE DAY SELECTION
+                      /// set state..
+                                          setState(() {
+
+                                            /// unselect all range buttons.. since this is supposed to
+                                            /// be a standalone or non range selection..
+                                            filterOptions.forEach((filterOption, config) {
+
+                                              filterOptions[filterOption]['isTapped'] = false;
+
+                                            });
+
+                                            print('filter options reprinted: $filterOptions');
+
+                                            /// reset the secondSelectedDay values
+                                            /// this make room for the standalone day selection below
+                                            /// (i.e a non range selection)
+                                            secondSelectedDay = null;
+
+                                            /// set the first selected date as the selected day
+                                            /// help with setting a standalone day (i.e a non range
+                                            /// format)
+                                            firstSelectedDay = selectedDayValueOne;
+
+                                          });
+
+
+
+

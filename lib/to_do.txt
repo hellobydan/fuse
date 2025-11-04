@@ -1,0 +1,100 @@
+to_do_list
+
+0.0.a
+- replace flutter_html extension - reason: outdated
+
+0.a make variables private
+
+0.b. 'Typo correction'
+
+0.c. Add 'title' comments to pages..
+        *& Make bold - page titles..
+        *& Adjust title size..
+
+0.d. Contain texts -> overflowing, fitted box(es) (reaction with long texts)
+
+
+
+0.d.* Change name of organization in app and
+
+1.* (dynamic?) height of image(s) adapting to user's device height:
+   You can achieve this by making sure the
+
+2. settings_four_one page : create
+
+3.* app bars:
+        navigation:
+            account_one_account_five
+            home_sending_six
+
+4.* navigators.of(context):
+
+
+5. (?dynamic) height and size of fonts and texts
+
+6.* svg implementation:
+        account_one_account_five
+        home_sending_six
+        home_sending_ten
+        home_sending_ten
+        & other pages
+
+7. Animations (*specially card animation) and *feedback
+
+8. Authentication
+
+9. Gesture Detector to tile pages
+9.b.* Tile pages - deletions
+
+10. future implements
+
+11. Dropdown menus:
+    Home sending eleven
+    home_sending_twenty_three
+    & Others
+
+12. App Permissions..
+
+12.b. Buttons blanking for required information
+
+/// !!!FOR PAGES THAT HAVE:
+        1. OVERFLOWING CONTENT,
+        2. OVERFLOWING CONTENT & A BUTTON (BLUE_THEMED_BUTTON_CUSTOMIZABLE)
+        3. TEXTFIELDS ONLY (OVERFLOWING OR NOT OVERFLOWING)
+        4. TEXTFIELDS (OVERFLOWING OR NOT OVERFLOWING) & A BUTTON (BLUE_THEMED_BUTTON_CUSTOMIZABLE)
+
+13.a. Prevent singleChildScrollView from scrolling when view has not been exhausted
+        Check if height has not been exceeded :
+            if not exceeded, apply column as parent
+            else if exceed, apply singleChildScrollView
+        SOLUTION: MAKE SCROLL PHYSICS -> ClampingScrollPhysics()
+
+13.b.* Apply Column or singleChildScrollView to Forms (or TextFormField pages):
+        set a height constraint, that they must not exceed; then apply Column or
+        singleChildScrollView as appropriate..
+
+14. Pretend codes: create providers
+        settings_five_one
+        & others pages
+
+15. Dictionary to data model:
+        Language Page,
+        Security Page,
+        Notifications Page,
+        Settings Page..
+
+16. Page to page (similar(s)) alignment -> *if possible*
+
+/// PAGES WITH BLUE_THEMED_BUTTON_CUSTOMIZABLE
+17. Remove excess columns..
+
+18. make non changing variables 'const':
+        - colors
+        - doubles and ?widgets containing doubles
+
+19. ensure proper imports of screens | pages.
+        ensure screens are not imported via packages ('../..')
+
+20. Amounts that exceed their container capacity..
+
+21. Adapt for Androids..

@@ -1,0 +1,62 @@
+Glossary:
+
+
+
+///* :
+precursor before 'service note'
+
+v1:
+'v' means version. 'v1' means version one..
+
+Note:
+Important Notice
+
+Suggestion:
+A suggestion(s)
+
+correct:
+used to specify that specified correction(s) should be made to a (line(s) of) code(s)
+
+inWidgetSave:
+saving a variable, function or object within a widget even though it's also saved
+outside of such widget
+
+futureImplement:
+To implement in the nearest future
+
+futureIntegrate:
+Code to integrate in the codebase in the future when implementing fulfilling 'futureImplement'.
+Usually relates to data.
+
+moveCurrent:
+Move to a different part of the current file
+
+moveOutside:
+Move a line(s) of code into an external file whilst getting rid of it from (its | their) current
+location
+
+moveOutsideCopy:
+Move a line(s) of code into an external file without getting rid of it from (its | their) current
+location
+
+optimizeThisCode:
+improve the code to increase speed, save space or avoid multi-runs of the same code
+
+toBeDefined:
+To show that a variable or term, word etc. needs to be defined
+
+numMinimizable:
+This one is to show that the number of times an element or file or code exists can be reduced
+within the app..
+
+updateContent:
+This shows that the 'content(s)' of a 'concerned' widget should be 'updated'
+
+pretendCode:
+This signifies that the referenced code is pretend code meant to achieve a legitimate result.. in
+the mean time.. pretend codes should be replaced with the right ones in time..
+
+secureAPI: ensure that the API being used is secured.. avoid(ing) security loop(hole)
+
+test:
+used to reflect that (a) line of code(s) is just 'experiment(al)'
